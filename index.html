@@ -173,15 +173,30 @@
       return false;
     }
 
+    // 회원관리에 로그인할 때 쓴 아이디/비밀번호를 이 창(탭)에만 잠깐 기억해 둔다.
+    // [🥗 클린다이어트]로 넘어가면 같은 계정으로 자동 로그인하는 데 쓰고, 앱을 닫으면 사라진다.
+    function rememberLogin(fields) {
+      const get = (k) => { const f = fields.find(([n]) => n === k); return f ? f[1] : ''; };
+      if (get('action') !== 'login') return;
+      try {
+        const id = get('loginId').trim(), pw = get('loginPw');
+        if (id && pw) sessionStorage.setItem('gl_login', JSON.stringify({ id, pw }));
+      } catch (err) {}
+    }
+
     window.addEventListener('message', (e) => {
       if (!/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.googleusercontent\.com$/i.test(e.origin)) return;
       if (!isFromOurFrame(e.source)) return;
       const msg = e.data || {};
+      // 🥗 클린다이어트 열기 / 로그아웃
+      if (msg.type === 'gl-open' && msg.page === 'cleandiet') { location.href = 'cleandiet/'; return; }
+      if (msg.type === 'gl-logout') { try { sessionStorage.removeItem('gl_login'); } catch (err) {} return; }
       if (msg.type === 'gl-submit' && Array.isArray(msg.fields)) {
         const fields = msg.fields
           .filter(p => Array.isArray(p) && p.length === 2)
           .map(([k, v]) => [String(k), String(v)])
           .filter(([k]) => k !== 'pwa');
+        rememberLogin(fields);
         navigate(String(msg.method).toUpperCase() === 'POST' ? 'POST' : 'GET', fields);
       }
     });

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>클린다이어트 · GL 회원관리</title>
+  <meta name="description" content="트루헬스 클린다이어트 섭취 체크 · 인바디/양자측정 기록 (GL 회원관리)">
+  <meta name="theme-color" content="#E2682A">
+  <!-- 회원관리 앱의 한 화면이라 앱 설치 정보(manifest)는 회원관리 것을 씁니다 -->
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" type="image/png" href="favicon-64.png?v=1">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GL 회원관리">
+  <link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+  <header>
+    <a id="backBtn" href="../" title="회원관리로 돌아가기">‹ 회원관리</a>
+    <h1>🥗 클린다이어트</h1>
+    <span id="syncDot" title="서버 동기화 상태"></span>
+    <button type="button" id="personBtn" data-act="people">참가자</button>
+  </header>
+
+  <main id="main"></main>
+
+  <nav id="nav">
+    <button type="button" data-tab="today" class="on"><span class="ic">✅</span>오늘</button>
+    <button type="button" data-tab="records"><span class="ic">📈</span>기록</button>
+    <button type="button" data-tab="measure"><span class="ic">⚖️</span>측정</button>
+    <button type="button" data-tab="members"><span class="ic">👥</span>회원</button>
+    <button type="button" data-tab="info"><span class="ic">📖</span>안내</button>
+    <button type="button" data-tab="settings"><span class="ic">⚙️</span>설정</button>
+  </nav>
+
+  <div id="sheet"></div>
+  <div id="toast"></div>
+
+  <!-- 매나테크 회원번호로 로그인 (회원관리와 같은 계정) -->
+  <script>window.MEMBER_MODE = true;</script>
+  <script src="content.js?v=9"></script>
+  <script src="quantum_ref.js?v=9"></script>
+  <script src="app.js?v=9"></script>
+</body>
+</html>
