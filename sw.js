@@ -19,17 +19,15 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('gl-shell-') && k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
-// cleandiet/ 폴더는 자기 서비스 워커(cleandiet/sw.js)가 따로 처리한다
 // 같은 주소(깃허브 페이지)의 파일만 처리: 인터넷 우선, 안 되면 저장해둔 것 사용
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
-  if (new URL(req.url).pathname.indexOf('/cleandiet/') !== -1) return;
   e.respondWith(
     fetch(req, { cache: 'no-cache' })
       .then((res) => {
