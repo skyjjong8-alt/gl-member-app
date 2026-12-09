@@ -1,15 +1,15 @@
 // 앱 껍데기(아이콘/로딩화면)만 저장해두는 서비스 워커입니다.
 // 회원 데이터는 항상 구글 앱스크립트에서 실시간으로 불러오며, 여기에 저장되지 않습니다.
 // 파일을 수정해서 다시 올릴 때는 아래 버전 숫자를 하나 올려주세요 (v1 → v2).
-const CACHE = 'gl-shell-v5';
+const CACHE = 'gl-shell-v6';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon-192.png?v=3',
-  './icon-512.png?v=3',
-  './apple-touch-icon.png?v=3',
-  './favicon-64.png?v=3'
+  './icon-192.png?v=4',
+  './icon-512.png?v=4',
+  './apple-touch-icon.png?v=4',
+  './favicon-64.png?v=4'
 ];
 
 self.addEventListener('install', (e) => {
